@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura perfumada - Catálogo de Colonias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f9f7f4;
+            color: #2c2c2c;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #f9f7f4;
+            padding: 3rem 1rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #e8e0d5;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #2c2c2c;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            width: 100%;
+        }
+
+        .filter-section {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        label {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            color: #5a5a5a;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        select {
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid #d4c8a8;
+            border-radius: 4px;
+            background-color: #ffffff;
+            color: #2c2c2c;
+            cursor: pointer;
+            min-width: 280px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #8c6d46;
+            box-shadow: 0 2px 8px rgba(140, 109, 70, 0.15);
+        }
+
+        select:hover {
+            border-color: #8c6d46;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            padding: 1.5rem 1.5rem 1.5rem 1.25rem;
+            border-left: 4px solid #8c6d46;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            background-color: #f0e9e1;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transform: translateX(2px);
+        }
+
+        .product-name {
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            color: #2c2c2c;
+            letter-spacing: 0.3px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: #7a7a7a;
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            background-color: #2c2c2c;
+            color: #d4c8a8;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            margin-top: auto;
+        }
+
+        @media (min-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.75rem;
+            }
+
+            .product-card {
+                padding: 1.75rem 1.75rem 1.75rem 1.5rem;
+            }
+
+            .product-name {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>AURA PERFUMADA
+        </h1>
+    </header>
+
+    <main>
+        <div class="filter-section">
+            <label for="brand-select">Explorar marcas:</label>
+            <select id="brand-select" aria-label="Seleccionar marca de colonia">
+                <option value="" disabled selected>— Selecciona una marca —</option>
+            </select>
+        </div>
+
+        <div id="products-container">
+            <div class="empty-state">Selecciona una marca para ver sus colonias.</div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Aromas Selectos. Catálogo exclusivo de colonias.
+    </footer>
+
+    <script>
+        const perfumeData = {
+            "CHANEL": [
+                "CHANCE EDP (Pink)",
+                "CHANCE EDP (Yellow)",
+                "CHANCE EDP (Green)",
+                "Eau Splendide, EDP, Purple, 2025",
+                "Eau Vive, EDT, Orange, 2015",
+                "Coco Mademoiselle EDP",
+                "Coco Mademoiselle EDP INTENSE",
+                "COCO MADEMOISELLE LEAU PRIVEE",
+                "Coco Mademoiselle EDP",
+                "COCO EDP CHANEL",
+                "COCO NOIR EDP",
+                "CHANEL N5 L'EAU",
+                "Chanel N°5 L'EAU - Limited edition, 2024",
+                "CHANEL N*5 EDP",
+                "CHANEL N*5 EDP",
+                "CHANEL N*19",
+                "GABRIELLE EDP",
+                "GABRIELLE ESSENCE",
+                "GABRIELLE PARFUM",
+                "Chanel Egoiste Platinum",
+                "BLEU DE CHANEL PARIS EDT",
+                "BLEU DE CHANEL PARIS EDP",
+                "BLEU DE CHANEL PARIS Parfume",
+                "BLEU DE CHANEL PARIS Gold",
+                "BLEU DE CHANEL PARIS L'EXCLUSIF",
+                "Alluer Homme Sport EDT",
+                "N゜1 DE CHANEL L'EAU ROUGE",
+                "ALLURE EDP",
+                "CHANEL PARIS",
+                "LE LION DE EDP",
+                "1957 EDP",
+                "31 RUE CAMBON EDP"
+            ],
+            "Tom Ford": [
+                "Oud Wood",
+                "Oud Wood Parfum",
+                "Fucking Fabulous",
+                "Fabulous",
+                "Tobacco Vanille",
+                "Vanille Fatale",
+                "Ebène Fumé",
+                "Ombre Leather Parfum",
+                "Ombre Leather",
+                "Oud Minérale",
+                "Bois Pacifique",
+                "Lost Cherry",
+                "Electric Cherry",
+                "Cherry Smoke",
+                "Bitter Peach",
+                "Rose Prick",
+                "Rose de Chine",
+                "Neroli Portofino",
+                "Neroli Portofino Parfum",
+                "Mandarino di Amalfi",
+                "Café Rose",
+                "Vanilla Sex",
+                "Figue",
+                "Tuscan Leather",
+                "White Suede",
+                "Noir de Noir",
+                "Soleil Blanc",
+                "Black Orchid",
+                "Amber Intrigue",
+                "Tobacco Oud"
+            ],
+            "Creed": [
+                "Himalaya",
+                "Aventus",
+                "Silver Mountain Water",
+                "Virgin Island Water",
+                "Imperial Millésime",
+                "Love in White",
+                "Love in Black",
+                "Aventus Cologne",
+                "Absolu Aventus",
+                "Millésime 1849",
+                "Green Irish Tweed",
+                "Viking",
+                "Carmina",
+                "Spring Flower",
+                "Aventus for Her",
+                "Eladaria",
+                "Royal Mayfair",
+                "Neroli Sauvage"
+            ],
+            "Dior": [
+                "Sauvage Parfum",
+                "Sauvage",
+                "Sauvage Eau Forte",
+                "Sauvage Elixir",
+                "Dior Homme",
+                "Homme Intense",
+                "Homme Parfum",
+                "Homme Cologne",
+                "Homme Sport",
+                "Fahrenheit",
+                "Fahrenheit 32",
+                "J'adore",
+                "J'adore Infinissime",
+                "J'adore In Joy",
+                "J'adore L'Or",
+                "J'adore Parfum d'Eau",
+                "Joy",
+                "Addict",
+                "Poison",
+                "Pure Poison",
+                "Miss Dior Blooming Bouquet",
+                "Miss Dior",
+                "Miss Dior Absolutely Blooming",
+                "Miss Dior Essence",
+                "Baby Dior Bonne Étoile",
+                "Gris Dior"
+            ],
+            "Carolina Herrera": [
+                "Good Girl",
+                "Good Girl Dazzling Garden",
+                "Good Girl Blush",
+                "Good Girl Blush Elixir",
+                "Good Girl Red",
+                "Very Good Girl Elixir",
+                "Very Good Girl Glam",
+                "Good Girl Sparkling Ice",
+                "Good Girl Blush Tweed",
+                "Good Girl Légère",
+                "Colormania",
+                "Bad Boy",
+                "Bad Boy New York Elixir",
+                "212 Men NYC",
+                "212 Sexy Men"
+            ],
+            "Maison Francis Kurkdjian": [
+                "Baccarat Rouge 540 Extrait",
+                "Baccarat Rouge 540",
+                "À la Rose",
+                "724",
+                "Grand Soir",
+                "Kurkdjian",
+                "Oud",
+                "Oud Satin Mood",
+                "Gentle Fluidity Silver",
+                "Gentle Fluidity Gold",
+                "Le Beau Parfum"
+            ],
+            "Yves Saint Laurent": [
+                "Y",
+                "Y Intense",
+                "Y L'Elixir",
+                "Y Eau Fraîche",
+                "Myself",
+                "Myself Le Parfum",
+                "Myself L'Absolu",
+                "Black Opium",
+                "Black Opium Over Red",
+                "Black Opium Glitter",
+                "Black Opium Extreme",
+                "Libre",
+                "Libre Intense",
+                "Libre Le Parfum",
+                "Libre L'Absolu Platine",
+                "Libre Flowers & Flames",
+                "Libre L'Eau Nue",
+                "Mon Paris",
+                "24 Rue de L'Université",
+                "Manifesto",
+                "Parisienne",
+                "Cinéma"
+            ],
+            "Giorgio Armani": [
+                "My Way",
+                "My Way Nectar",
+                "My Way Parfum",
+                "My Way Intense",
+                "My Way Édition Nacre",
+                "My Way Ylang",
+                "Stronger with You Absolutely",
+                "Stronger with You Sandalwood",
+                "Stronger with You Parfum",
+                "Stronger with You Amber",
+                "Stronger with You Oud",
+                "Stronger with You Tobacco",
+                "Stronger with You Intensely",
+                "Stronger with You Freeze",
+                "Acqua di Giò Pour Homme",
+                "Acqua di Giò",
+                "Acqua di Giò Absolu",
+                "Acqua di Giò Profondo Parfum",
+                "Acqua di Giò Parfum",
+                "Acqua di Giò Profumo Parfum",
+                "Armani Code Parfum",
+                "Armani Code",
+                "Armani Code Elixir",
+                "Sì Passione",
+                "Sì Passione Intense",
+                "Sì Passione Éclat",
+                "Sì Passione Red Musk",
+                "Sì Parfum",
+                "Sì Intense",
+                "Sì Fiori",
+                "Privé Les Eaux Yulong"
+            ],
+            "Parfums de Marly": [
+                "Pegasus Exclusif",
+                "Althair",
+                "Kalan 1743",
+                "Layton",
+                "Layton Exclusif",
+                "Safanad",
+                "Delina La Rosée",
+                "Valaya",
+                "Delina",
+                "Delina Limited Edition",
+                "Greenley",
+                "Castley",
+                "Meliora",
+                "Haltane"
+            ],
+            "Louis Vuitton": [
+                "Imagination",
+                "Les Sables Roses",
+                "California Dream",
+                "Ombre Nomade",
+                "L'Immensité",
+                "Fleur du Désert",
+                "Le Jour Se Lève",
+                "Matière Noire",
+                "Rose des Vents",
+                "On the Beach",
+                "Pacific Chill",
+                "City of Stars",
+                "Afternoon Swim",
+                "Sun Song",
+                "Météore",
+                "Turbulences",
+                "Cactus Garden",
+                "Ink Mark",
+                "Rain Tea",
+                "Moon Tale",
+                "Symphony",
+                "Stellar Times",
+                "Myriad"
+            ],
+            "Gucci": [
+                "Bloom",
+                "Bloom Acqua di Fiori",
+                "Flora Gorgeous Gardenia",
+                "Flora Gorgeous Gardenia Intense",
+                "Flora Gorgeous Magnolia",
+                "Flora Gorgeous Jasmine",
+                "Flora Gorgeous Orchid",
+                "Guilty Pour Femme",
+                "Guilty Absolute Pour Femme",
+                "Guilty",
+                "Guilty Intense Pour Femme",
+                "Bamboo",
+                "Guilty Elixir Pour Femme",
+                "Guilty Pour Homme",
+                "Guilty Pour Homme Parfum",
+                "Guilty Elixir Pour Homme"
+            ],
+            "Lattafa": [
+                "Yara",
+                "Yara Moi",
+                "Yara Tous",
+                "Yara Candy",
+                "Asad",
+                "Asad Zanzibar",
+                "Honor & Glory",
+                "Bade'e Al Oud",
+                "Qaed Al Fursan Unlimited",
+                "Qaed Al Fursan",
+                "Khamrah",
+                "Khamrah Qahwa",
+                "Lattafa Black"
+            ],
+            "Afnan": [
+                "9am Rebel",
+                "9pm",
+                "9am pour Femme",
+                "9am Dive",
+                "9pm pour Femme",
+                "9am Yellow"
+            ],
+            "Versace": [
+                "Eros",
+                "Eros Flame",
+                "Eros Energy",
+                "Eros Najim Parfum",
+                "Bright Crystal",
+                "Yellow Diamond",
+                "Bright Crystal Absolu",
+                "Crystal Noir",
+                "Versense",
+                "Man Eau Fraîche",
+                "Pour Homme",
+                "Oud Noir Pour Homme",
+                "Dylan Blue"
+            ],
+            "Valentino": [
+                "Born in Roma",
+                "Born in Roma Intense",
+                "Born in Roma Coral Fantasy",
+                "Born in Roma Yellow Dream",
+                "Born in Roma Uomo",
+                "Born in Roma Uomo Intense",
+                "Born in Roma Green Stravaganza",
+                "Born in Roma The Gold",
+                "Born in Roma Ivory",
+                "Donna Born in Roma",
+                "Donna Born in Roma Intense",
+                "Donna Born in Roma Coral Fantasy",
+                "Donna Yellow Dream",
+                "Donna Green Stravaganza",
+                "Donna Pink PP",
+                "Donna The Gold",
+                "Donna Pink",
+                "Rosa Assoluto",
+                "Extradose Donna Parfum"
+            ],
+            "Paco Rabanne": [
+                "1 Million",
+                "1 Million Royal Parfum",
+                "1 Million Elixir",
+                "1 Million Parfum",
+                "1 Million Intense",
+                "Million Gold",
+                "Million Gold Elixir",
+                "Million Gold for Her",
+                "Million Lucky",
+                "Invictus",
+                "Invictus Parfum",
+                "Invictus Victory Absolu",
+                "Phantom",
+                "Pure XS",
+                "Silver Skin",
+                "Night Soul"
+            ],
+            "Burberry": [
+                "Hawthorn Bloom",
+                "Amber Heath",
+                "Goddess",
+                "Goddess Intense",
+                "Goddess Parfum",
+                "Her Blossom",
+                "Her",
+                "Brit Sheer",
+                "Her Elixir de Parfum",
+                "Her London Dream",
+                "My Burberry Blush",
+                "My Burberry Black Parfum",
+                "My Burberry",
+                "Hero",
+                "London for Men"
+            ],
+            "Xerjoff": [
+                "Erba Pura",
+                "Opera",
+                "Soprano",
+                "Coro",
+                "Wardasina",
+                "Muse",
+                "Erba Gold",
+                "Blue Hope",
+                "More than Words",
+                "Tony Iommi Monkey Special",
+                "Alexandria II Parfum",
+                "Alexandria II Anniversary",
+                "She Anniversary",
+                "Renaissance",
+                "Zefiro",
+                "Accento",
+                "Naxos",
+                "Blank Page Edition"
+            ],
+            "Bvlgari": [
+                "Omnia Amethyste",
+                "Omnia Coral",
+                "Omnia Crystalline",
+                "Splendida Magnolia Sensuel",
+                "Pour Homme",
+                "Pour Homme Soir",
+                "Aqva Pour Homme",
+                "Aqva Pour Homme Marine",
+                "Aqva Pour Homme Atlantiqve"
+            ],
+            "Armaf": [
+                "Club de Nuit Milestone",
+                "Club de Nuit Untold",
+                "Club de Nuit Women",
+                "Club de Nuit Intense Women",
+                "Club de Nuit Maleka",
+                "Club de Nuit Intense Man",
+                "Club de Nuit Urban Elixir",
+                "Club de Nuit Intense Man Limited Edition",
+                "Club de Nuit Intense Man Special Edition"
+            ],
+            "Prada": [
+                "Paradoxe",
+                "Paradoxe Intense",
+                "Paradoxe Radical Essence",
+                "Virtual Flower",
+                "Luna Rossa",
+                "Luna Rossa Ocean",
+                "Luna Rossa Ocean Le Parfum",
+                "Luna Rossa Carbon",
+                "Luna Rossa Black",
+                "Candy Florale",
+                "Candy Kiss",
+                "Candy",
+                "Candy L'Eau",
+                "Candy Gloss",
+                "Candy Sugar Pop"
+            ],
+            "Lancôme": [
+                "La Vie est Belle",
+                "La Vie est Belle Rose Extraordinaire",
+                "La Vie est Belle L'Extrait de Parfum",
+                "La Vie est Belle L'Elixir",
+                "Idôle",
+                "Idôle Power",
+                "Miracle",
+                "Climat",
+                "La Nuit Trésor Vanille Noire",
+                "La Nuit Trésor Le Parfum",
+                "Midnight Rose",
+                "Figues & Agrumes",
+                "Rose Peonia",
+                "Oud Bouquet"
+            ],
+            "Jean Paul Gaultier": [
+                "Scandal",
+                "So Scandal",
+                "Scandal Intense",
+                "Scandal Absolu",
+                "Scandal By Night",
+                "Gaultier Divine",
+                "Gaultier Divine Le Parfum",
+                "Gaultier Divine Elixir",
+                "La Belle",
+                "La Belle Intense",
+                "Scandal Man",
+                "Scandal Man Intense",
+                "Scandal Man Absolu",
+                "Le Male Elixir",
+                "Le Male Elixir Parfum Intense",
+                "Le Beau",
+                "Le Beau Le Parfum",
+                "Le Beau Paradise Garden",
+                "Le Beau Flower Edition",
+                "Le Male Lover",
+                "Ultra Male",
+                "Le Male Le Parfum",
+                "Pride Edition",
+                "Gaultier 2"
+            ],
+            "Initio": [
+                "Oud for Greatness",
+                "Side Effect",
+                "Oud for Happiness",
+                "Musk Therapy",
+                "Absolute Aphrodisiac",
+                "Psychedelic Love",
+                "Power Self",
+                "Can't Get Enough"
+            ],
+            "Jo Malone London": [
+                "Wild Bluebell",
+                "English Pear & Freesia",
+                "Wood Sage & Sea Salt",
+                "Basil & Neroli",
+                "Mimosa & Cardamom",
+                "Lime Basil & Mandarin",
+                "Ginger Biscuit",
+                "Cypress & Grapevine"
+            ],
+            "Chloé": [
+                "Chloé",
+                "Nomade",
+                "Nomade Naturelle"
+            ],
+            "Kilian": [
+                "Angels' Share",
+                "L'Heure Verte",
+                "Blue Moon",
+                "Apple Brandy",
+                "Rolling in Love",
+                "Bamboo Harmony",
+                "Voulez-Vous Coucher Avec Moi"
+            ],
+            "Celine": [
+                "Black Tie",
+                "Parade",
+                "Eau de Californie",
+                "Nightclubbing"
+            ],
+            "Frédéric Malle": [
+                "Une Rose",
+                "Vetiver Extraordinaire",
+                "Heaven Can Wait",
+                "Synthetic Jungle",
+                "Musc Ravageur",
+                "En Passant",
+                "Bigarade Concentrée"
+            ],
+            "Fendi": [
+                "Prima Terra",
+                "Ciao Amore",
+                "Dolce Bacio"
+            ],
+            "Loewe": [
+                "001 Man",
+                "001 Woman",
+                "Aire Sutileza",
+                "Esencia"
+            ],
+            "Hugo Boss": [
+                "Boss Bottled Bold Citrus",
+                "Boss Bottled Infinite",
+                "Boss Bottled Elixir",
+                "Boss Bottled Absolu",
+                "Boss Bottled Parfum",
+                "Boss Bottled",
+                "Boss Bottled Limited Edition",
+                "Boss Bottled Night",
+                "Boss Bottled Oud",
+                "The Scent",
+                "The Scent Magnetic",
+                "The Scent Parfum",
+                "The Scent Elixir"
+            ],
+            "Moschino": [
+                "Toy 2",
+                "Toy Boy",
+                "Toy 2 Bubble Gum",
+                "Toy 2 Pearl",
+                "Funny"
+            ],
+            "Tiffany & Co": [
+                "Tiffany",
+                "Rose Gold Intense"
+            ],
+            "Ariana Grande": [
+                "Thank U Next",
+                "Cloud"
+            ],
+            "Maison Margiela": [
+                "Jazz Club",
+                "Replica",
+                "By the Fireplace",
+                "Lazy Sunday Morning",
+                "Under the Lemon Trees",
+                "When the Rain Stops",
+                "On a Date"
+            ],
+            "Billie Eilish": [
+                "Eilish",
+                "Eilish No. 2",
+                "Eilish No. 3"
+            ],
+            "Le Labo": [
+                "Santal 33",
+                "Another 13",
+                "The Matcha 26",
+                "Rose 31"
+            ],
+            "Givenchy": [
+                "L'Interdit Parfum",
+                "L'Interdit",
+                "L'Interdit Intense",
+                "L'Interdit Édition Millésime",
+                "L'Interdit Rouge Ultime",
+                "Gentleman",
+                "Gentleman Réserve Privée",
+                "Gentleman Boisée",
+                "Irrésistible",
+                "Foudroyant",
+                "Sans Merci"
+            ],
+            "Juliette Has a Gun": [
+                "Not a Perfume",
+                "Musc Invisible"
+            ],
+            "Issey Miyake": [
+                "Le Sel d'Issey",
+                "L'Eau d'Issey Pour Homme Solar Lavender",
+                "L'Eau d'Issey Pour Homme"
+            ],
+            "Lacoste": [
+                "Eau de Lacoste L.12.12 White",
+                "Lacoste Original",
+                "Eau de Lacoste L.12.12 Noir"
+            ],
+            "Hermès": [
+                "H24",
+                "Terre d'Hermès",
+                "Terre d'Hermès Intense",
+                "Un Jardin sur le Nil",
+                "Le Jardin de Monsieur Li",
+                "Eau des Merveilles",
+                "Eau des Merveilles Bleue",
+                "Concentré d'Orange Verte",
+                "Eau de Rhubarbe Écarlate"
+            ],
+            "Viktor & Rolf": [
+                "Flowerbomb",
+                "Flowerbomb Extreme",
+                "Flowerbomb Ruby Orchid",
+                "Spicebomb",
+                "Spicebomb Extreme",
+                "Spicebomb Night Vision",
+                "Spicebomb Dark Leather",
+                "Spicebomb Metallic Musk",
+                "Spicebomb Infrared"
+            ],
+            "Diptyque": [
+                "Eau Rose",
+                "Do Son",
+                "Tam Dao",
+                "L'Ombre dans L'Eau",
+                "Orphéon",
+                "Fleur de Peau"
+            ],
+            "Mugler": [
+                "Angel Nova",
+                "Angel Eau Croisière",
+                "Angel"
+            ],
+            "Amouage": [
+                "Honour Woman",
+                "Reflection Woman",
+                "Lyric Woman",
+                "Memoir Woman",
+                "40 Woman",
+                "Dia Man",
+                "Jubilation XXV Man",
+                "Search",
+                "Outlands",
+                "Interlude Black Iris",
+                "Opus XIV Royal Tobacco",
+                "Opus XIII Silver Oud"
+            ],
+            "Dolce & Gabbana": [
+                "Light Blue",
+                "The One",
+                "Pour Femme",
+                "L'Impératrice",
+                "My Devotion",
+                "Devotion",
+                "Devotion Intense",
+                "Q by Dolce & Gabbana Parfum",
+                "Light Blue Man",
+                "Light Blue Eau Intense",
+                "The One Man",
+                "Devotion Pour Homme",
+                "Devotion Pour Homme Parfum",
+                "K",
+                "K by Dolce & Gabbana Parfum"
+            ],
+            "Cartier": [
+                "La Panthère",
+                "La Panthère Parfum",
+                "Oud Radieux",
+                "Oud Ambré"
+            ],
+            "Kayali": [
+                "Vanilla 28",
+                "Yum Pistachio Gelato 33",
+                "Yum Boujee Marshmallow 81",
+                "Utopia Vanilla Coco 21",
+                "Fleur Majesty Rose Royale 31",
+                "Oudgasm Milky Musk Oud 30",
+                "Kayali 20",
+                "The Wedding Silk Santal 36",
+                "Capri in a Bottle 14"
+            ],
+            "Victoria's Secret": [
+                "Tease Candy Noir",
+                "Bombshell"
+            ],
+            "Azzaro": [
+                "Wanted",
+                "The Most Wanted Intense",
+                "The Most Wanted Parfum",
+                "Wanted by Night"
+            ],
+            "Polo Ralph Lauren": [
+                "Polo Blue",
+                "Polo Oud",
+                "Polo Red Parfum"
+            ],
+            "Narciso Rodriguez": [
+                "Narciso",
+                "Narciso Rouge",
+                "Narciso Poudrée",
+                "Narciso Cristal",
+                "Narciso Ambrée",
+                "For Her",
+                "Fleur Musc for Her",
+                "For Her Intense",
+                "For Her Limited Edition",
+                "Musc Noir for Her",
+                "Pure Musc for Her",
+                "Rose Épicée",
+                "Wild Tuberose"
+            ],
+            "Penhaligon's": [
+                "Halfeti",
+                "Solaris",
+                "Teddy",
+                "Sohan",
+                "Yasmine",
+                "Helen",
+                "Lord George"
+            ],
+            "Mugler Alien": [
+                "Alien",
+                "Alien Goddess",
+                "Alien Goddess Intense",
+                "Alien Hypersense",
+                "Alien Extra Intense"
+            ],
+            "Aesop": [
+                "Virēre",
+                "Aurner",
+                "Karst",
+                "Hwyl",
+                "Marrakech Intense",
+                "Ouranon",
+                "Rozu"
+            ],
+            "Acqua di Parma": [
+                "Yuzu",
+                "Osmanthus",
+                "Zafferano",
+                "Quercia",
+                "Buongiorno",
+                "Colonia Il Profumo",
+                "Colonia"
+            ],
+            "État Libre d'Orange": [
+                "Exit the King",
+                "Remarkable People",
+                "Sous le Pont Mirabeau",
+                "The Ghost in the Shell",
+                "I Am Trash",
+                "Divin'Enfant"
+            ],
+            "L'Artisan Parfumeur": [
+                "Passage d'Enfer",
+                "Passage d'Enfer Extrême",
+                "Dzongkha",
+                "Premier Figuier",
+                "Voleur de Roses"
+            ],
+            "Maison Crivelli": [
+                "Oud Maracuja",
+                "Ambre Chromatique",
+                "Hibiscus Mahajad",
+                "Tubéreuse Astrale",
+                "Safran Secret"
+            ],
+            "Bond No. 9": [
+                "Greenwich Village",
+                "The Scent of Peace",
+                "Tribeca",
+                "Beekman Place",
+                "New York Flowers",
+                "New York Musk"
+            ],
+            "Rasasi": [
+                "Hawas Elixir",
+                "Hawas for Her",
+                "Hawas for Him",
+                "Hawas Fire",
+                "Hawas Ice"
+            ],
+            "Attar Collection": [
+                "Musk Kashmir",
+                "Slate Blue",
+                "Qalbi",
+                "Second Skin"
+            ],
+            "Marc Jacobs": [
+                "Daisy",
+                "Daisy Dream",
+                "Daisy Eau So Fresh",
+                "Decadence",
+                "Perfect",
+                "Perfect Absolute"
+            ],
+            "Franck Boclet": [
+                "Tobacco",
+                "Vanille"
+            ],
+            "Montblanc": [
+                "Explorer",
+                "Legend"
+            ],
+            "Byredo": [
+                "Rose of No Man's Land"
+            ],
+            "Roja Dove": [
+                "Elysium Pour Homme Parfum Cologne"
+            ],
+            "Lalique": [
+                "Encre Noire Pour Homme"
+            ],
+            "Van Cleef & Arpels": [
+                "Santal Blanc"
+            ],
+            "Ex Nihilo": [
+                "Blue Talisman"
+            ],
+            "Bottega Veneta": [
+                "Illusione"
+            ],
+            "Lanvin": [
+                "Modern Princess"
+            ],
+            "Vilhelm Parfumerie": [
+                "Morning Chess"
+            ],
+            "Casamorati": [
+                "Lira"
+            ]
+        };
+
+        const brandSelect = document.getElementById('brand-select');
+        const productsContainer = document.getElementById('products-container');
+
+        const brands = Object.keys(perfumeData).sort();
+        brands.forEach(brand => {
+            const option = document.createElement('option');
+            option.value = brand;
+            option.textContent = brand;
+            brandSelect.appendChild(option);
+        });
+
+        brandSelect.addEventListener('change', function() {
+            const selectedBrand = this.value;
+            
+            if (!selectedBrand) {
+                productsContainer.innerHTML = '<div class="empty-state">Selecciona una marca para ver sus colonias.</div>';
+                return;
+            }
+
+            const products = perfumeData[selectedBrand];
+            
+            if (!products || products.length === 0) {
+                productsContainer.innerHTML = '<div class="empty-state">No hay colonias disponibles para esta marca.</div>';
+                return;
+            }
+
+            const gridHTML = `
+                <div class="products-grid">
+                    ${products.map(product => `
+                        <div class="product-card">
+                            <div class="product-name">${product}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            productsContainer.innerHTML = gridHTML;
+        });
+    </script>
+</body>
+</html>
